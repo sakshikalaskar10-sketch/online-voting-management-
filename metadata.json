@@ -1,0 +1,5 @@
+{
+  "name": "SecureVote - Online Voting System",
+  "description": "A secure, real-time online voting platform with Google Authentication, admin controls, and live result tracking.",
+  "requestFramePermissions": []
+}

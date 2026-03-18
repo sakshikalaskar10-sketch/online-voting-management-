@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user identity and role information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user." },
+        "email": { "type": "string", "format": "email", "description": "User's email address." },
+        "displayName": { "type": "string", "description": "User's display name." },
+        "photoURL": { "type": "string", "format": "url", "description": "URL to the user's profile picture." },
+        "role": { "type": "string", "enum": ["admin", "voter"], "description": "User's role in the system." }
+      },
+      "required": ["uid", "email", "displayName", "role"]
+    },
+    "Poll": {
+      "title": "Poll Protocol",
+      "description": "Defines a voting protocol with multiple options.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the poll." },
+        "description": { "type": "string", "description": "Detailed description of the poll." },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "text": { "type": "string" },
+              "votes": { "type": "integer" }
+            }
+          }
+        },
+        "createdAt": { "type": "integer", "description": "Timestamp when the poll was created." },
+        "createdBy": { "type": "string", "description": "UID of the admin who created the poll." },
+        "active": { "type": "boolean", "description": "Whether the poll is open for voting." },
+        "totalVotes": { "type": "integer", "description": "Total number of votes cast." }
+      },
+      "required": ["title", "description", "options", "createdAt", "createdBy", "active", "totalVotes"]
+    },
+    "Vote": {
+      "title": "Vote Record",
+      "description": "An immutable record of a cast vote.",
+      "type": "object",
+      "properties": {
+        "pollId": { "type": "string", "description": "ID of the poll." },
+        "userId": { "type": "string", "description": "UID of the voter." },
+        "optionId": { "type": "string", "description": "ID of the selected option." },
+        "timestamp": { "type": "integer", "description": "Timestamp when the vote was cast." }
+      },
+      "required": ["pollId", "userId", "optionId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection."
+    },
+    "/polls/{pollId}": {
+      "schema": "Poll",
+      "description": "Collection of all voting protocols."
+    },
+    "/votes/{voteId}": {
+      "schema": "Vote",
+      "description": "Collection of all cast votes (ID is pollId_userId)."
+    }
+  }
+}
